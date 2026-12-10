@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.views.decorators.http import require_safe
 
 from .project_data import get_project, get_projects
 
@@ -28,6 +29,15 @@ def project_detail(request, project_id):
             'project': project,
         },
     )
+
+
+def privacy(request):
+    return render(request, 'privacy.html', {'page_title': 'Privacy Policy'})
+
+
+@require_safe
+def contact(request):
+    return render(request, 'contact.html', {'page_title': 'Contact'})
 
 
 def sitemap(request):

@@ -11,6 +11,7 @@
 <ul class="navigation-list">
   <li><a class="navigation-link" href="{% url 'index' %}">Home</a></li>
   <li><a class="navigation-link" href="{% url 'projects' %}">Projects</a></li>
+  <li><a class="navigation-link" href="{% url 'contact' %}">Contact</a></li>
 </ul>
 {% endblock %}
 
@@ -30,6 +31,8 @@
         </ul>
         {% endif %}
       </li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+      <li><a href="{% url 'privacy' %}">Privacy</a></li>
     </ul>
   </nav>
 </section>

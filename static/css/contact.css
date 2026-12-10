@@ -1,0 +1,88 @@
+.contact {
+  padding: var(--space-8) var(--space-6);
+}
+
+.contact h1 {
+  font-size: var(--font-size-xl);
+}
+
+.contact__connect {
+  margin-top: var(--space-4);
+}
+
+.contact__connect h2 {
+  font-size: var(--font-size-lg);
+}
+
+.contact-options,
+.contact__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.contact-options {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Gives the primary contact option its own row above the other links. */
+.contact-options__email {
+  grid-column: 1 / -1;
+}
+
+.contact-options a {
+  display: grid;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-3);
+  border: var(--border-width) var(--border-style) var(--card-border);
+  background: var(--card-bg);
+  color: var(--color-accent-strong);
+}
+
+.contact-options__email a {
+  background: var(--color-surface-alt);
+  font-size: var(--font-size-base);
+}
+
+.contact-options a:hover,
+.contact-options a:focus-visible {
+  border-color: var(--color-accent-strong);
+}
+
+.contact-options a:focus-visible {
+  outline: var(--border-width-strong) var(--border-style) var(--color-accent-strong);
+  outline-offset: var(--border-width);
+}
+
+.contact-options__label,
+.contact__details dt {
+  color: var(--color-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.contact-options__value {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+.contact__details {
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-4);
+  border-top: var(--border-width) var(--border-style) var(--color-border);
+}
+
+.contact__details dd {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 640px) {
+  .contact-options,
+  .contact__details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

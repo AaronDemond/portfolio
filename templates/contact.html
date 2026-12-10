@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block title %}{{ page_title }} | C. Aaron Demond{% endblock %}
+
+{% block primary_navigation %}
+<ul class="navigation-list">
+  <li><a class="navigation-link" href="{% url 'index' %}">Home</a></li>
+  <li><a class="navigation-link" href="{% url 'projects' %}">Projects</a></li>
+  <li><a class="navigation-link navigation-link--active" href="{% url 'contact' %}" aria-current="page">Contact</a></li>
+</ul>
+{% endblock %}
+
+{% block content %}
+<section class="contact" aria-labelledby="contact-title">
+  <h1 id="contact-title">Let's Work Together</h1>
+
+  <section class="contact__connect" aria-labelledby="connect-title">
+    <h2 id="connect-title">Connect</h2>
+    <ul class="contact-options" role="list">
+      <li class="contact-options__email">
+        <a href="mailto:aaron@aarondemond.com">
+          <span class="contact-options__label">Email</span>
+          <span class="contact-options__value">aaron@aarondemond.com</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/aarondemond">
+          <span class="contact-options__label">LinkedIn</span>
+          <span class="contact-options__value">www.linkedin.com/in/aarondemond</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/AaronDemond">
+          <span class="contact-options__label">GitHub</span>
+          <span class="contact-options__value">github.com/AaronDemond</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://x.com/AaronDemond">
+          <span class="contact-options__label">X (Twitter)</span>
+          <span class="contact-options__value">x.com/AaronDemond</span>
+        </a>
+      </li>
+      <li>
+        <a href="{% static 'Aaron_Demond_Resume.pdf' %}" download>
+          <span class="contact-options__label">Resume / CV</span>
+          <span class="contact-options__value">Download PDF</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <dl class="contact__details">
+    <div>
+      <dt>Location</dt>
+      <dd>Halifax, Nova Scotia, Canada</dd>
+    </div>
+    <div>
+      <dt>Availability</dt>
+      <dd>Monday-Friday<br>9:00 AM-6:00 PM Atlantic Time</dd>
+    </div>
+  </dl>
+</section>
+{% endblock %}

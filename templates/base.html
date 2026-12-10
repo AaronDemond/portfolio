@@ -14,7 +14,6 @@
     <div class="site-header__content">
       <a class="site-brand" href="/" aria-label="Portfolio home">
         <span class="site-brand__name">C. Aaron Demond</span>
-        <span class="site-brand__role">Software Engineer</span>
       </a>
       <nav class="site-navigation" aria-label="Primary navigation">
         {% block primary_navigation %}{% endblock %}
@@ -31,14 +30,13 @@
       <nav aria-label="Footer navigation">
         {% block footer_navigation %}
           <ul class="footer-navigation-list">
-            <li><a href="#privacy">Privacy</a></li>
-            <li><a href="#terms">Terms</a></li>
+            <li><a href="{% url 'privacy' %}">Privacy</a></li>
             <li><a href="{% url 'sitemap' %}"{% if request.resolver_match.url_name == 'sitemap' %} aria-current="page"{% endif %}>Sitemap</a></li>
-            <li><a href="#linkedin" aria-label="LinkedIn">in</a></li>
           </ul>
         {% endblock %}
       </nav>
     </div>
   </footer>
+  {% block scripts %}{% endblock %}
 </body>
 </html>
