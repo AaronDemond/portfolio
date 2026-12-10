@@ -39,9 +39,6 @@
 }
 
 .project-detail__action--disabled {
-    border-color: var(--color-border);
-    background: var(--color-surface-alt);
-    color: var(--color-text-muted);
     cursor: not-allowed;
 }
 
@@ -106,25 +103,13 @@
     border: var(--border-width) var(--border-style) var(--card-border);
 }
 
-.project-detail__carousel-control {
-    border: 0;
-    border-radius: var(--radius-none);
-    background: var(--color-primary-strong);
-    color: var(--button-text);
-    cursor: pointer;
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-bold);
-    padding: var(--space-3);
+.project-detail__carousel .viewer-control {
+    align-self: center;
+    margin-inline: var(--space-2);
 }
 
-.project-detail__carousel-control:hover,
-.project-detail__carousel-control:focus-visible {
-    background: var(--button-bg-hover);
-}
-
-.project-detail__carousel-control:focus-visible {
-    outline: var(--border-width) var(--border-style) var(--input-focus);
-    outline-offset: calc(var(--border-width) * -1);
+.project-detail__carousel .viewer-control:focus-visible {
+    outline-color: var(--input-focus);
 }
 
 .project-detail__carousel-viewport {
@@ -154,8 +139,6 @@
     width: 100%;
     /* The full-width ratio gives screenshots more vertical room without cropping their content. */
     aspect-ratio: 16 / 9;
-    border: var(--border-width) var(--border-style) var(--card-border);
-    background: var(--color-surface-alt);
     object-fit: contain;
 }
 
@@ -167,11 +150,6 @@
     background: transparent;
     cursor: zoom-in;
     padding: 0;
-}
-
-.project-detail__screenshot-preview-trigger:hover img,
-.project-detail__screenshot-preview-trigger:focus-visible img {
-    border-color: var(--input-focus);
 }
 
 .project-detail__screenshot-preview-trigger:focus-visible {
@@ -186,80 +164,143 @@
     text-align: center;
 }
 
-/* The preview uses the available viewport while preserving the required page-edge spacing. */
+/* The site's own header and footer frame the modal even when opened down the page. */
+body:has(.project-detail__screenshot-preview[open]) {
+    overflow: hidden;
+    --viewer-header: var(--space-10);
+    --viewer-footer: calc(var(--space-10) + var(--space-2));
+}
+
+body:has(.project-detail__screenshot-preview[open]) :is(.site-header, .site-footer) {
+    position: sticky;
+    z-index: 1;
+    --header-height: var(--viewer-header);
+}
+
+body:has(.project-detail__screenshot-preview[open]) .site-header {
+    top: 0;
+}
+
+body:has(.project-detail__screenshot-preview[open]) .site-header__content {
+    padding-inline: var(--space-6);
+}
+
+body:has(.project-detail__screenshot-preview[open]) .site-footer {
+    bottom: 0;
+    --header-height: var(--viewer-footer);
+}
+
 .project-detail__screenshot-preview {
-    width: calc(100% - var(--space-6) - var(--space-6));
-    max-width: var(--page-max-width);
-    max-height: calc(100vh - var(--space-6) - var(--space-6));
-    border: var(--border-width-strong) var(--border-style) var(--color-border-strong);
-    border-radius: var(--radius-none);
-    background: var(--card-bg);
-    color: var(--color-text);
-    padding: var(--space-3);
-    box-shadow: var(--shadow-md);
+    position: fixed;
+    inset: var(--viewer-header) 0 var(--viewer-footer);
+    width: 100%;
+    height: calc(100dvh - var(--viewer-header) - var(--viewer-footer));
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-6) 12%;
+    border: 0;
+    background: radial-gradient(ellipse, transparent 45%, var(--color-nav-bg)),
+        color-mix(in srgb, var(--color-nav-bg) 94%, transparent);
+    backdrop-filter: blur(var(--space-3));
+    cursor: zoom-out;
+}
+
+.project-detail__screenshot-preview[open] {
+    display: grid;
+    place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 
 .project-detail__screenshot-preview::backdrop {
-    background: var(--color-heading);
+    background: transparent;
 }
 
-.project-detail__screenshot-preview-layout {
-    /* Establishes the positioning context for the persistent corner close button. */
-    position: relative;
-    display: grid;
-    gap: var(--space-3);
+.project-detail__screenshot-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    cursor: default;
 }
 
-.project-detail__screenshot-preview-close {
-    /* Keeps the conventional destructive close control visible over every screenshot size. */
+.project-detail__screenshot-preview .viewer-control {
     position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 1;
-    height: var(--space-8);
-    border: var(--border-width) var(--border-style) var(--color-error);
-    border-radius: var(--radius-none);
-    background: var(--color-error);
+}
+
+.viewer-control {
+    display: grid;
+    place-items: center;
+    width: calc(var(--space-10) + var(--space-1));
+    height: calc(var(--space-10) + var(--space-1));
+    border: var(--border-width) solid color-mix(in srgb, var(--color-nav-text) 25%, transparent);
+    border-radius: 50%;
+    padding: 0;
+    background: color-mix(in srgb, var(--color-nav-bg) 90%, var(--color-nav-text));
     color: var(--button-text);
     cursor: pointer;
-    padding: 0 var(--space-3);
-    font-family: var(--font-family-body);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-tight);
 }
 
-.project-detail__screenshot-preview-close:hover,
-.project-detail__screenshot-preview-close:focus-visible {
-    border-color: var(--color-heading);
-    background: var(--color-error);
+.viewer-control:hover,
+.viewer-control:focus-visible {
+    background: var(--button-bg-hover);
 }
 
-.project-detail__screenshot-preview-close:focus-visible {
-    outline: var(--border-width) var(--border-style) var(--input-focus);
+.viewer-control:focus-visible {
+    outline: var(--border-width-strong) solid var(--button-text);
     outline-offset: var(--space-1);
 }
 
-.project-detail__screenshot-preview figure {
-    display: grid;
-    gap: var(--space-2);
-    min-height: 0;
-    margin: 0;
+.viewer-close {
+    top: var(--space-5);
+    right: var(--space-6);
+    width: calc(var(--space-10) + var(--space-2));
+    height: calc(var(--space-10) + var(--space-2));
+    background: var(--button-bg);
+    border: 0;
+    font: var(--space-8)/1 var(--font-family-body);
 }
 
-/* Tall screenshots leave room for the close control and omit card chrome in preview mode. */
-.project-detail__screenshot-preview img {
-    display: block;
-    width: 100%;
-    max-height: calc(100vh - var(--space-10) - var(--space-10) - var(--space-10));
-    border: none;
-    object-fit: contain;
+.project-detail__screenshot-preview :is(.viewer-previous, .viewer-next) {
+    top: 48%;
+    transform: translateY(-50%);
 }
 
-.project-detail__screenshot-preview figcaption {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
-    text-align: center;
+.viewer-previous {
+    left: 4.6%;
+}
+
+.viewer-next {
+    right: 4.6%;
+}
+
+.viewer-previous::before,
+.viewer-next::before {
+    content: "";
+    width: var(--space-2);
+    height: var(--space-2);
+    border: solid currentColor;
+    border-width: var(--border-width-strong) var(--border-width-strong) 0 0;
+    transform: rotate(45deg);
+}
+
+.viewer-previous::before {
+    transform: rotate(-135deg);
+}
+
+@media (max-width: 640px) {
+    .project-detail__screenshot-preview {
+        inset: 0;
+        height: 100dvh;
+        padding: calc(var(--space-10) * 2) var(--space-3);
+    }
+
+    .project-detail__screenshot-preview :is(.viewer-previous, .viewer-next) {
+        top: auto;
+        bottom: var(--space-4);
+        transform: none;
+    }
 }
 
 .project-detail__empty-state {

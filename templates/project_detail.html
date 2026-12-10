@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block head %}
-<link rel="stylesheet" href="{% static 'css/project_detail.css' %}">
+<link rel="stylesheet" href="{% static 'css/project_detail.css' %}?v=github-button-1">
 {% endblock %}
 
 {% block title %}{{ page_title }} | C. Aaron Demond{% endblock %}
@@ -29,7 +29,7 @@
     <div class="project-detail__actions" aria-label="Project links">
       {% if project.git_link %}
       <a
-        class="button button--secondary"
+        class="button button--github"
         href="{{ project.git_link }}"
         target="_blank"
         rel="noopener noreferrer"
@@ -37,7 +37,7 @@
         View Code
       </a>
       {% else %}
-      <span class="button project-detail__action--disabled" aria-disabled="true">View Code</span>
+      <span class="button button--github project-detail__action--disabled" aria-disabled="true">View Code</span>
       {% endif %}
     </div>
   </header>
@@ -87,14 +87,12 @@
     {% if project.screenshots %}
     <div class="project-detail__carousel" data-carousel>
       <button
-        class="project-detail__carousel-control"
+        class="viewer-control viewer-previous"
         type="button"
         data-carousel-previous
         aria-label="Show previous screenshot"
         aria-controls="project-screenshot-track"
-      >
-        &#8592;
-      </button>
+      ></button>
 
       <div class="project-detail__carousel-viewport">
         <div
@@ -108,7 +106,7 @@
               class="project-detail__screenshot-preview-trigger"
               type="button"
               data-screenshot-preview-trigger
-              aria-label="Enlarge {{ project.name }} screenshot"
+              aria-label="Enlarge {{ project.name }} screenshot {{ forloop.counter }}"
             >
               <img src="{{ screenshot.url }}" alt="{{ project.name }} screenshot {{ forloop.counter }}">
             </button>
@@ -119,14 +117,12 @@
       </div>
 
       <button
-        class="project-detail__carousel-control"
+        class="viewer-control viewer-next"
         type="button"
         data-carousel-next
         aria-label="Show next screenshot"
         aria-controls="project-screenshot-track"
-      >
-        &#8594;
-      </button>
+      ></button>
     </div>
     {% else %}
     <p class="project-detail__empty-state">No screenshots have been added.</p>
@@ -138,25 +134,22 @@
     data-screenshot-preview
     aria-label="Screenshot preview"
   >
-    <div class="project-detail__screenshot-preview-layout">
-      <button
-        class="project-detail__screenshot-preview-close"
-        type="button"
-        data-screenshot-preview-close
-        aria-label="Close Screenshot"
-      >
-        Close Screenshot
-      </button>
-      <figure>
-        <img data-screenshot-preview-image src="" alt="">
-        <figcaption data-screenshot-preview-caption></figcaption>
-      </figure>
-    </div>
+    <button class="viewer-control viewer-close button--primary" type="button"
+            data-screenshot-preview-close aria-label="Close Screenshot" title="Close screenshot" autofocus>
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <img data-screenshot-preview-image alt="">
+    {% if project.screenshots|length > 1 %}
+    <button class="viewer-control viewer-previous" type="button" data-preview-step="-1"
+            aria-label="Previous screenshot"></button>
+    <button class="viewer-control viewer-next" type="button" data-preview-step="1"
+            aria-label="Next screenshot"></button>
+    {% endif %}
   </dialog>
 </section>
 {% endblock %}
 
 {% block scripts %}
 <script src="{% static 'js/upcoming-work-carousel.js' %}" defer></script>
-<script src="{% static 'js/screenshot-preview.js' %}" defer></script>
+<script src="{% static 'js/screenshot-preview.js' %}?v=viewer-2" defer></script>
 {% endblock %}
