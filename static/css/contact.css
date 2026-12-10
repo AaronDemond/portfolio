@@ -1,9 +1,27 @@
+/* The contact reference uses a wider canvas and larger type than the project listings. */
+body:has(.contact) {
+  --page-max-width: 82.25rem;
+  --header-height: 3.8125rem;
+}
+
+body:has(.contact) :is(.site-header__content, .site-footer__content) {
+  padding-inline: var(--space-6);
+}
+
+body:has(.contact) :is(.site-brand__name, .navigation-link) {
+  font-size: var(--font-size-lg);
+}
+
+body:has(.contact) .site-footer a {
+  font-size: var(--font-size-base);
+}
+
 .contact {
-  /* Matches the reference's wider contact panel beside working information. */
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: var(--space-6);
-  padding: var(--space-8) var(--space-6);
+  grid-template-columns: minmax(0, 1.31fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  padding: var(--space-6);
+  font-size: var(--font-size-lg);
 }
 
 .contact h1,
@@ -12,68 +30,97 @@
 }
 
 .contact h1 {
-  font-size: var(--font-size-2xl);
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.05;
 }
 
 .contact__intro {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  min-height: 6.875rem;
   gap: var(--space-6);
   padding: var(--space-6);
+  padding-inline-start: var(--space-8);
 }
 
 .contact__intro p {
-  flex: 1;
+  flex: 1 1 32rem;
+  font-weight: var(--font-weight-medium);
   margin: 0;
 }
 
 .contact__intro .intro__actions {
-  flex-shrink: 0;
+  gap: var(--space-4);
   margin: 0;
 }
 
-.contact__panel {
-  /* Keeps both bordered panels equal in height, including the shorter table. */
-  align-self: stretch;
-  min-width: 0;
-}
-
-.contact__panel h2 {
+.contact__intro .button {
+  padding: var(--space-3) var(--space-8);
+  min-width: 10rem;
+  text-align: center;
   font-size: var(--font-size-lg);
 }
 
-.contact .data-table {
-  margin-top: var(--space-4);
+.contact__panel {
+  align-self: stretch;
+  min-width: 0;
+  padding: var(--space-5);
 }
 
-.contact .data-table th,
-.contact .data-table td {
+.contact__panel h2 {
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+}
+
+.contact .data-table {
+  margin-top: var(--space-5);
+}
+
+.contact .data-table :is(th, td) {
   border: var(--border-width) var(--border-style) var(--color-border);
-  font-size: var(--font-size-md);
+  padding-inline: var(--space-4);
+  vertical-align: middle;
+  font-size: inherit;
   line-height: var(--line-height-normal);
-  overflow-wrap: anywhere;
 }
 
 .contact .data-table th {
-  /* Reserves a consistent label column in each key/value table. */
   width: 30%;
-  overflow-wrap: normal;
+  font-weight: var(--font-weight-bold);
 }
 
-.contact .data-table a:hover,
-.contact .data-table a:focus-visible {
+.contact .data-table[aria-labelledby="working-information-title"] th {
+  width: 35%;
+}
+
+.contact .data-table td {
+  overflow-wrap: anywhere;
+}
+
+.contact .data-table a:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 
 @media (max-width: 800px) {
-  /* Stacks the panels and actions when their content would become cramped. */
   .contact {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    font-size: var(--font-size-md);
   }
 
-  .contact__intro {
-    align-items: stretch;
-    flex-direction: column;
-    gap: var(--space-4);
+  .contact__intro,
+  .contact__panel {
+    padding: var(--space-4);
+  }
+
+  .contact__intro .button {
+    min-width: auto;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-md);
+  }
+
+  .contact .data-table :is(th, td) {
+    padding: var(--space-2);
   }
 }
