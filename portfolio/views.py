@@ -28,3 +28,7 @@ def project_detail(request, project_id):
             'project': project,
         },
     )
+
+
+def sitemap(request):
+    return render(request, 'sitemap.html', {'projects': get_projects()})

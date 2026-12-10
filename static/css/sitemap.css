@@ -1,0 +1,41 @@
+.sitemap {
+  padding: var(--space-8) var(--space-6);
+}
+
+.sitemap h1 {
+  margin: 0 0 var(--space-4);
+  color: var(--color-heading);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}
+
+.sitemap__list,
+.sitemap__projects {
+  margin: 0;
+  list-style: none;
+}
+
+.sitemap__list {
+  padding: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.sitemap__list > li + li {
+  margin-top: var(--space-3);
+}
+
+.sitemap__projects {
+  padding: var(--space-2) 0 0 var(--space-4);
+  font-weight: var(--font-weight-normal);
+}
+
+.sitemap a {
+  display: inline-block;
+  padding-block: var(--space-1);
+  color: var(--color-accent-strong);
+}
+
+.sitemap a:hover,
+.sitemap a:focus-visible {
+  text-decoration: underline;
+}

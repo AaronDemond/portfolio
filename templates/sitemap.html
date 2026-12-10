@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sitemap | C. Aaron Demond{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/sitemap.css' %}">
+{% endblock %}
+
+{% block primary_navigation %}
+<ul class="navigation-list">
+  <li><a class="navigation-link" href="{% url 'index' %}">Home</a></li>
+  <li><a class="navigation-link" href="{% url 'projects' %}">Projects</a></li>
+</ul>
+{% endblock %}
+
+{% block content %}
+<section class="sitemap" aria-labelledby="sitemap-title">
+  <h1 id="sitemap-title">Sitemap</h1>
+  <nav aria-label="Sitemap">
+    <ul class="sitemap__list">
+      <li><a href="{% url 'index' %}">Home</a></li>
+      <li>
+        <a href="{% url 'projects' %}">Projects</a>
+        {% if projects %}
+        <ul class="sitemap__projects">
+          {% for project in projects %}
+          <li><a href="{% url 'project_detail' project.id %}">{{ project.name }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+    </ul>
+  </nav>
+</section>
+{% endblock %}

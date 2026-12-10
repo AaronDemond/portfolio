@@ -164,6 +164,11 @@ class ProjectsViewTests(ProjectFixtureMixin, TestCase):
         self.assertContains(response, 'href="/projects/"')
 
     def test_project_detail_renders_for_project_id(self):
+        ProjectScreenshot.objects.create(
+            project=self.project,
+            file='project_screenshots/overview.png',
+        )
+
         response = self.client.get(f'/projects/{self.project.id}/')
 
         self.assertEqual(response.status_code, 200)
@@ -172,4 +177,13 @@ class ProjectsViewTests(ProjectFixtureMixin, TestCase):
         self.assertContains(response, 'Home')
         self.assertContains(response, 'Projects')
         self.assertContains(response, 'Privacy')
+        self.assertContains(response, 'Screenshots')
+        self.assertContains(
+            response,
+            'src="/media/project_screenshots/overview.png"',
+        )
+        self.assertContains(
+            response,
+            f'alt="{self.project.name} screenshot 1"',
+        )
         self.assertEqual(response.context['project'].id, self.project.id)

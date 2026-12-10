@@ -82,6 +82,30 @@
     font-weight: var(--font-weight-medium);
 }
 
+.project-screenshots {
+    margin-top: var(--space-8);
+}
+
+.project-screenshots__grid {
+    /* Lets each screenshot fill the row while preserving a practical minimum preview width. */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--sidebar-width), 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+}
+
+.project-screenshot {
+    margin: 0;
+    border: var(--border-width) var(--border-style) var(--card-border);
+    background: var(--card-bg);
+}
+
+.project-screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .projects__divider {
     margin: var(--space-8) 0 0;
     border: 0;

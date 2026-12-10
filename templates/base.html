@@ -29,7 +29,14 @@
   <footer class="site-footer">
     <div class="site-footer__content">
       <nav aria-label="Footer navigation">
-        {% block footer_navigation %}{% endblock %}
+        {% block footer_navigation %}
+          <ul class="footer-navigation-list">
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#terms">Terms</a></li>
+            <li><a href="{% url 'sitemap' %}"{% if request.resolver_match.url_name == 'sitemap' %} aria-current="page"{% endif %}>Sitemap</a></li>
+            <li><a href="#linkedin" aria-label="LinkedIn">in</a></li>
+          </ul>
+        {% endblock %}
       </nav>
     </div>
   </footer>
