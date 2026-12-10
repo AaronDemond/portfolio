@@ -1,88 +1,79 @@
 .contact {
+  /* Matches the reference's wider contact panel beside working information. */
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-6);
   padding: var(--space-8) var(--space-6);
 }
 
-.contact h1 {
-  font-size: var(--font-size-xl);
-}
-
-.contact__connect {
-  margin-top: var(--space-4);
-}
-
-.contact__connect h2 {
-  font-size: var(--font-size-lg);
-}
-
-.contact-options,
-.contact__details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3) var(--space-4);
-}
-
-.contact-options {
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Gives the primary contact option its own row above the other links. */
-.contact-options__email {
+.contact h1,
+.contact__intro {
   grid-column: 1 / -1;
 }
 
-.contact-options a {
-  display: grid;
-  gap: var(--space-1);
-  height: 100%;
-  padding: var(--space-3);
-  border: var(--border-width) var(--border-style) var(--card-border);
-  background: var(--card-bg);
-  color: var(--color-accent-strong);
+.contact h1 {
+  font-size: var(--font-size-2xl);
 }
 
-.contact-options__email a {
-  background: var(--color-surface-alt);
-  font-size: var(--font-size-base);
+.contact__intro {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6);
 }
 
-.contact-options a:hover,
-.contact-options a:focus-visible {
-  border-color: var(--color-accent-strong);
+.contact__intro p {
+  flex: 1;
+  margin: 0;
 }
 
-.contact-options a:focus-visible {
-  outline: var(--border-width-strong) var(--border-style) var(--color-accent-strong);
-  outline-offset: var(--border-width);
+.contact__intro .intro__actions {
+  flex-shrink: 0;
+  margin: 0;
 }
 
-.contact-options__label,
-.contact__details dt {
-  color: var(--color-heading);
+.contact__panel {
+  /* Keeps both bordered panels equal in height, including the shorter table. */
+  align-self: stretch;
+  min-width: 0;
+}
+
+.contact__panel h2 {
+  font-size: var(--font-size-lg);
+}
+
+.contact .data-table {
+  margin-top: var(--space-4);
+}
+
+.contact .data-table th,
+.contact .data-table td {
+  border: var(--border-width) var(--border-style) var(--color-border);
   font-size: var(--font-size-md);
-  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
 }
 
-.contact-options__value {
-  overflow-wrap: anywhere;
+.contact .data-table th {
+  /* Reserves a consistent label column in each key/value table. */
+  width: 30%;
+  overflow-wrap: normal;
+}
+
+.contact .data-table a:hover,
+.contact .data-table a:focus-visible {
   text-decoration: underline;
 }
 
-.contact__details {
-  margin: var(--space-6) 0 0;
-  padding-top: var(--space-4);
-  border-top: var(--border-width) var(--border-style) var(--color-border);
-}
-
-.contact__details dd {
-  margin: var(--space-1) 0 0;
-  color: var(--color-text-muted);
-}
-
-@media (max-width: 640px) {
-  .contact-options,
-  .contact__details {
+@media (max-width: 800px) {
+  /* Stacks the panels and actions when their content would become cramped. */
+  .contact {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact__intro {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 }

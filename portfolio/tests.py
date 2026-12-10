@@ -337,7 +337,7 @@ class ContactViewTests(SimpleTestCase):
         self.assertContains(response, 'href="/contact/"')
         self.assertContains(response, 'href="/privacy/"')
         self.assertContains(response, 'href="/sitemap/"')
-        self.assertContains(response, 'href="mailto:aaron@aarondemond.com"', count=1)
+        self.assertContains(response, 'href="mailto:aaron@aarondemond.com"', count=2)
         self.assertContains(response, '>aaron@aarondemond.com<', count=1)
         self.assertContains(response, 'https://www.linkedin.com/in/aarondemond', count=1)
         self.assertContains(response, 'https://github.com/AaronDemond', count=1)

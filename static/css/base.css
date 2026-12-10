@@ -242,21 +242,28 @@ a {
   margin-top: var(--space-3);
 }
 
-.experience table {
+.experience table,
+.data-table {
   width: 100%;
-  min-width: var(--content-max-width);
   border: var(--border-width) var(--border-style) var(--color-border);
   border-collapse: collapse;
 }
 
+.experience table {
+  min-width: var(--content-max-width);
+}
+
 .experience th,
-.experience td {
+.experience td,
+.data-table th,
+.data-table td {
   padding: var(--space-3);
   text-align: left;
   vertical-align: top;
 }
 
-.experience th {
+.experience th,
+.data-table th {
   background: var(--table-header-bg);
   color: var(--color-heading);
   font-size: var(--font-size-sm);
@@ -264,12 +271,14 @@ a {
   line-height: var(--line-height-tight);
 }
 
-.experience td {
+.experience td,
+.data-table td {
   border-top: var(--border-width) var(--border-style) var(--color-border);
   font-size: var(--font-size-sm);
 }
 
-.experience tbody tr:hover {
+.experience tbody tr:hover,
+.data-table tbody tr:hover {
   background: var(--table-row-hover);
 }
 

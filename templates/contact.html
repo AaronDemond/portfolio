@@ -17,53 +17,63 @@
 
 {% block content %}
 <section class="contact" aria-labelledby="contact-title">
-  <h1 id="contact-title">Let's Work Together</h1>
+  <h1 id="contact-title">Connect</h1>
 
-  <section class="contact__connect" aria-labelledby="connect-title">
-    <h2 id="connect-title">Connect</h2>
-    <ul class="contact-options" role="list">
-      <li class="contact-options__email">
-        <a href="mailto:aaron@aarondemond.com">
-          <span class="contact-options__label">Email</span>
-          <span class="contact-options__value">aaron@aarondemond.com</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.linkedin.com/in/aarondemond">
-          <span class="contact-options__label">LinkedIn</span>
-          <span class="contact-options__value">www.linkedin.com/in/aarondemond</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://github.com/AaronDemond">
-          <span class="contact-options__label">GitHub</span>
-          <span class="contact-options__value">github.com/AaronDemond</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://x.com/AaronDemond">
-          <span class="contact-options__label">X (Twitter)</span>
-          <span class="contact-options__value">x.com/AaronDemond</span>
-        </a>
-      </li>
-      <li>
-        <a href="{% static 'Aaron_Demond_Resume.pdf' %}" download>
-          <span class="contact-options__label">Resume / CV</span>
-          <span class="contact-options__value">Download PDF</span>
-        </a>
-      </li>
-    </ul>
+  <div class="contact__intro at-a-glance">
+    <p>The best way to reach me is via email, but you can also find me on LinkedIn, GitHub,
+      or X (Twitter). I'm typically responsive during regular working hours.</p>
+    <div class="intro__actions">
+      <a class="button button--primary" href="mailto:aaron@aarondemond.com">Email Me</a>
+      <a class="button button--secondary" href="{% static 'Aaron_Demond_Resume.pdf' %}" download>Download Resume</a>
+    </div>
+  </div>
+
+  <section class="contact__panel at-a-glance" aria-labelledby="contact-methods-title">
+    <h2 id="contact-methods-title">Contact Methods</h2>
+    <table class="data-table" aria-labelledby="contact-methods-title">
+      <tbody>
+        <tr>
+          <th scope="row">Email</th>
+          <td><a href="mailto:aaron@aarondemond.com">aaron@aarondemond.com</a></td>
+        </tr>
+        <tr>
+          <th scope="row">LinkedIn</th>
+          <td><a href="https://www.linkedin.com/in/aarondemond">www.linkedin.com/in/aarondemond</a></td>
+        </tr>
+        <tr>
+          <th scope="row">GitHub</th>
+          <td><a href="https://github.com/AaronDemond">github.com/AaronDemond</a></td>
+        </tr>
+        <tr>
+          <th scope="row">X (Twitter)</th>
+          <td><a href="https://x.com/AaronDemond">x.com/AaronDemond</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Resume / CV</th>
+          <td><a href="{% static 'Aaron_Demond_Resume.pdf' %}" download>Download PDF</a></td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
-  <dl class="contact__details">
-    <div>
-      <dt>Location</dt>
-      <dd>Halifax, Nova Scotia, Canada</dd>
-    </div>
-    <div>
-      <dt>Availability</dt>
-      <dd>Monday-Friday<br>9:00 AM-6:00 PM Atlantic Time</dd>
-    </div>
-  </dl>
+  <section class="contact__panel at-a-glance" aria-labelledby="working-information-title">
+    <h2 id="working-information-title">Working Information</h2>
+    <table class="data-table" aria-labelledby="working-information-title">
+      <tbody>
+        <tr>
+          <th scope="row">Location</th>
+          <td>Halifax, Nova Scotia, Canada</td>
+        </tr>
+        <tr>
+          <th scope="row">Availability</th>
+          <td>Monday-Friday</td>
+        </tr>
+        <tr>
+          <th scope="row">Hours</th>
+          <td>9:00 AM-6:00 PM Atlantic Time</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 </section>
 {% endblock %}
